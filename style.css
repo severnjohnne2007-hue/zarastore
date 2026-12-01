@@ -1,1 +1,108 @@
 
+/* =================================
+   1. SHOPPING BAG
+================================= */
+
+// Store the products selected by the customer
+let shoppingBag = [];
+
+// Find the shopping bag link in the header
+const bagLink = document.querySelector(
+    ".header-icons a:last-child"
+);
+
+// Find all product cards
+const productCards = document.querySelectorAll(
+    ".product-card"
+);
+
+
+/* =================================
+   2. CREATE ADD-TO-BAG BUTTONS
+================================= */
+
+productCards.forEach(function(card) {
+
+    // Create a new button
+    const button = document.createElement("button");
+
+    button.textContent = "ADD TO BAG";
+
+    button.classList.add("add-to-bag");
+
+    // Add the button to the product card
+    card.appendChild(button);
+
+
+    // Listen for a button click
+    button.addEventListener("click", function() {
+
+        const productName = card.querySelector("h3").textContent;
+
+        const productPrice = card.querySelector("p").textContent;
+
+        // Add product to shopping bag
+        shoppingBag.push({
+            name: productName,
+            price: productPrice
+        });
+
+        // Update the shopping bag counter
+        updateBagCounter();
+
+        // Change button text temporarily
+        button.textContent = "ADDED TO BAG";
+
+        setTimeout(function() {
+            button.textContent = "ADD TO BAG";
+        }, 1500);
+
+    });
+
+});
+
+
+/* =================================
+   3. UPDATE BAG COUNTER
+================================= */
+
+function updateBagCounter() {
+
+    bagLink.textContent = "Bag (" + shoppingBag.length + ")";
+
+}
+
+
+/* =================================
+   4. VIEW SHOPPING BAG
+================================= */
+
+bagLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    if (shoppingBag.length === 0) {
+
+        alert("Your shopping bag is currently empty.");
+
+    } else {
+
+        let message = "YOUR SHOPPING BAG\n\n";
+
+        shoppingBag.forEach(function(product, index) {
+
+            message +=
+                (index + 1) + ". " +
+                product.name + " - " +
+                product.price + "\n";
+
+        });
+
+        message += "\nTotal Items: " + shoppingBag.length;
+
+        alert(message);
+
+    }
+
+});
+
